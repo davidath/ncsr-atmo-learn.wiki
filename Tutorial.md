@@ -24,7 +24,7 @@ Script (./script.sh <num_of_autoencoders>)
 let END=$1-1
 range=$(seq 0 $END)
 for i in $range;do
-    python autoencoder.py -i <config_path>$i.ini -t train/test | tee eval autoenc_$i.txt
+    python autoencoder.py -i <config_path>$i.ini -t train/test | tee autoenc_$i.txt
 done
 python stackedautoencoders.py -i <config_path>.ini -n $1 -t train/test -p <prefix_of_invidual_autoenc_config_files> | tee sda.txt
 ```
