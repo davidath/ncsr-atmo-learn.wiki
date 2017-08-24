@@ -9,11 +9,11 @@ Configuration scripts depend on the utility scripts ```dataset_utils.py modeltem
 Clustering configurations depend on *.npy files as input (see more on data access), for all experiment configurations we assume that the config file for the running experiment exists (see more on data access).
 In order to assume availability some configurations (e.g Stacked autoencoders) have each component running individually.
 
-### Denoising autoencoder (Shallow autoencoder)
+### Denoising autoencoder (Shallow AE)
 ```bash
 $ python autoencoder.py -i <config_path>.ini -t train/test | tee <experiment_name>.txt
 ```
-### Stacked denoising autoencoders (Deep autoencoder)
+### Stacked denoising autoencoders (Deep AE)
 One liner
 ```bash
 $ for i in <range from zero to num of autoencoders>;do python autoencoder.py -i <config_path>$i.ini -t train/test | tee autoenc_$i.txt;done && python stackedautoencoders.py -i <config_path>.ini -n <number of autoencoders> -t train/test -p autoenc | tee sda.txt
@@ -28,5 +28,7 @@ for i in $range;do
 done
 python stackedautoencoders.py -i <config_path>.ini -n $1 -t train/test -p autoenc | tee sda.txt
 ```
-
-
+### Convolutional autoencoder (Conv AE)
+```bash
+$ python convolutional_ae.py -i <config_path>.ini -t train/test | tee <experiment_name>.txt
+```
