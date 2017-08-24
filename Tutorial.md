@@ -6,7 +6,7 @@ $ pip install -r requirements.txt
 Configuration scripts depend on the utility scripts ```dataset_utils.py modeltemplate.py``` for their function, it is suggested to have them in the same directory as the configuration scripts or the one up (i.e cd ..).
 
 ## Run (Clustering)
-Clustering configurations depend on *.npy files as input (see more on data access), for all experiment configurations we assume that the config file for the running experiment exists (see more on data access).
+Clustering configurations depend on *.npy files as input (see more on data access), for all experiment configurations we assume that the config file for the running experiment exist (see more on data access).
 In order to assume availability some configurations (e.g Stacked autoencoders) have each component running individually.
 
 ### Denoising autoencoder (Shallow AE)
@@ -31,4 +31,20 @@ python stackedautoencoders.py -i <config_path>.ini -n $1 -t train/test -p autoen
 ### Convolutional autoencoder (Conv AE)
 ```bash
 $ python convolutional_ae.py -i <config_path>.ini -t train/test | tee <experiment_name>.txt
+```
+
+## Run (Classification)
+Clustering configurations depend on *.npz files as input (see more on data access), for all experiment configurations we assume that the config file for the running experiment exist (see more on data access).
+
+### Simple supervised classification inspired by inception model (Shallow)
+```bash
+$ python supervised.py -i <config_path>.ini -t train/test | tee <experiment_name>.txt
+```
+### Deep supervised classification inspired by inception model (Deep or Vase)
+```bash
+$ python supervised_vase.py -i <config_path>.ini -t train/test | tee <experiment_name>.txt
+```
+### Deep supervised classification inspired by inception model with multiple channels (Deep MC or Vase MC)
+```bash
+$ python supervised_vase_mult.py -i <config_path>.ini -t train/test | tee <experiment_name>.txt
 ```
