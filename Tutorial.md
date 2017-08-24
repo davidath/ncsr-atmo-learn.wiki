@@ -1,1 +1,32 @@
-Soon
+## Setup
+The new gpu back end of theano is not supported by this version.
+```bash
+$ pip install -r requirements.txt
+```
+Configuration scripts depend on the utility scripts ```dataset_utils.py modeltemplate.py``` for their function, it is suggested to have them in the same directory as the configuration scripts or the one up (i.e cd ..).
+
+## Run (Clustering)
+Clustering configurations depend on *.npy files as input (see more on data access), for all experiment configurations we assume that the config file for the running experiment exists (see more on data access).
+In order to assume availability some configurations (e.g Stacked autoencoders) have each component running individually.
+
+### Denoising autoencoder (Shallow autoencoder)
+```bash
+$ python autoencoder.py -i <config_path>.ini -t train/test | tee <experiment_name>.txt
+```
+### Stacked denoising autoencoders (Deep autoencoder)
+One liner
+```bash
+$ for i in <range from zero to num of autoencoders>;do python autoencoder.py -i <config_path>$i.ini -t train/test | tee autoenc_$i.txt;done && python stackedautoencoders.py -i <config_path>.ini -n <number of autoencoders> -t train/test -p autoenc | tee sda.txt
+```
+Script (./script.sh <num_of_autoencoders>)
+```bash
+#! /bin/bash
+let END=$1-1
+range=$(seq 0 $END)
+for i in $range;do
+    python autoencoder.py -i <config_path>$i.ini -t train/test | tee eval autoenc_$i.txt
+done
+python stackedautoencoders.py -i <config_path>.ini -n $1 -t train/test -p autoenc | tee sda.txt
+```
+
+
