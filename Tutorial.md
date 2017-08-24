@@ -16,7 +16,7 @@ $ python autoencoder.py -i <config_path>.ini -t train/test | tee <experiment_nam
 ### Stacked denoising autoencoders (Deep AE)
 One liner
 ```bash
-$ for i in <range from zero to num of autoencoders>;do python autoencoder.py -i <config_path>$i.ini -t train/test | tee autoenc_$i.txt;done && python stackedautoencoders.py -i <config_path>.ini -n <number of autoencoders> -t train/test -p autoenc | tee sda.txt
+$ for i in <range from zero to num of autoencoders>;do python autoencoder.py -i <config_path>$i.ini -t train/test | tee autoenc_$i.txt;done && python stackedautoencoders.py -i <config_path>.ini -n <number of autoencoders> -t train/test -p <prefix_of_invidual_autoenc_config_files> | tee sda.txt
 ```
 Script (./script.sh <num_of_autoencoders>)
 ```bash
@@ -26,7 +26,7 @@ range=$(seq 0 $END)
 for i in $range;do
     python autoencoder.py -i <config_path>$i.ini -t train/test | tee eval autoenc_$i.txt
 done
-python stackedautoencoders.py -i <config_path>.ini -n $1 -t train/test -p autoenc | tee sda.txt
+python stackedautoencoders.py -i <config_path>.ini -n $1 -t train/test -p <prefix_of_invidual_autoenc_config_files> | tee sda.txt
 ```
 ### Convolutional autoencoder (Conv AE)
 ```bash
