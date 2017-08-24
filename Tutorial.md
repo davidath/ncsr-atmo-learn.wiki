@@ -48,3 +48,11 @@ $ python supervised_vase.py -i <config_path>.ini -t train/test | tee <experiment
 ```bash
 $ python supervised_vase_mult.py -i <config_path>.ini -t train/test | tee <experiment_name>.txt
 ```
+
+## Example
+Example of stacked denoising autoencoders using the MNIST dataset.
+### Run
+```bash
+$ cd ncsr-atmo-learn/examples/sda/
+$ ./start.sh 4
+```
