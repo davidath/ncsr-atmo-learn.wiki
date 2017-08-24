@@ -58,5 +58,5 @@ $ ./start.sh 4
 ```
 ### Monitoring train loss
 ```bash
-$ ./plot_error_lines.py <tee experiment file> <label e.g LWT-Layer0 for the first autoencoder (layerwise layer 0)>
+$ ./plot_error_lines.py <tee experiment file> <label defined in the tee file>
 ```
